@@ -1,0 +1,12 @@
+pyproject.toml
+newscasa_jobs/__init__.py
+newscasa_jobs/cluster.py
+newscasa_jobs/config.py
+newscasa_jobs/db.py
+newscasa_jobs/ingest.py
+newscasa_jobs/score.py
+newscasa_jobs.egg-info/PKG-INFO
+newscasa_jobs.egg-info/SOURCES.txt
+newscasa_jobs.egg-info/dependency_links.txt
+newscasa_jobs.egg-info/requires.txt
+newscasa_jobs.egg-info/top_level.txt

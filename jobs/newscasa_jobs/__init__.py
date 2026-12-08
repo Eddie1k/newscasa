@@ -1,0 +1,1 @@
+"""Newscasa scheduled jobs."""
