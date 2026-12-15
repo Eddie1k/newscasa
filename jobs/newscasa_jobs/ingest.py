@@ -55,6 +55,13 @@ def run() -> int:
                 database.mark_feed_ok(db, feed["id"])
                 new_total += new
                 log.info("%s: %d items, %d new", name, len(items), new)
+            except httpx.HTTPStatusError as exc:
+                if exc.response.status_code == 429:  # "too many requests": not broken, just busy
+                    log.warning("%s rate-limited (429); will try again next run", name)
+                    continue
+                failed += 1
+                deactivated = database.mark_feed_failed(db, feed, settings)
+                log.warning("%s failed: %s%s", name, exc, " (deactivated)" if deactivated else "")
             except Exception as exc:  # one bad feed must not stop the rest
                 failed += 1
                 deactivated = database.mark_feed_failed(db, feed, settings)
